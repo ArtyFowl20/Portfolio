@@ -1,0 +1,31 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 48 } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 16 12"
+  width={size}
+  height={size}
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  <!-- top viewfinder bump -->
+  <rect x="5" y="1" width="4" height="2" fill="#2c2840"></rect>
+  <!-- camera body outline -->
+  <rect x="0" y="3" width="16" height="9" fill="#2c2840"></rect>
+  <!-- inner body -->
+  <rect x="1" y="4" width="14" height="7" fill="#a89dc4"></rect>
+  <!-- lens outer -->
+  <rect x="5" y="5" width="6" height="6" fill="#2c2840"></rect>
+  <rect x="6" y="6" width="4" height="4" fill="#5fb3d4"></rect>
+  <rect x="7" y="7" width="2" height="2" fill="#fdf6e3"></rect>
+  <!-- flash -->
+  <rect x="13" y="5" width="1" height="1" fill="#f5c563"></rect>
+  <!-- shutter button -->
+  <rect x="2" y="2" width="2" height="1" fill="#2c2840"></rect>
+  <rect x="2" y="3" width="2" height="0" fill="#2c2840"></rect>
+</svg>

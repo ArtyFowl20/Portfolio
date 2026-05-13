@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl *)",
+      "Bash(python -c \"import json,sys; data=json.load\\(sys.stdin\\); [print\\(f\\\\\"{r['name']} | {r.get\\('description',''\\)} | {r.get\\('language',''\\)} | created={r['created_at'][:10]} | updated={r['updated_at'][:10]} | pushed={r['pushed_at'][:10]} | stars={r['stargazers_count']} | size={r['size']} | fork={r['fork']}\\\\\"\\) for r in data]\")",
+      "Bash(python -c \"import json,sys; data=json.load\\(sys.stdin\\); [print\\(f\\\\\"{r['name']} \\({r['type']}, {r.get\\('size',0\\)}\\)\\\\\"\\) for r in data]\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(r['full_name'], r.get\\('description',''\\)\\) for r in d.get\\('items',[]\\)[:10]]\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\({k:d.get\\(k\\) for k in ['login','name','bio','company','blog','email','public_repos','followers','following','created_at','updated_at']}, indent=2\\)\\)\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(e['type'], e['repo']['name'], e['created_at']\\) for e in d]\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\('default_branch:', d.get\\('default_branch'\\)\\); print\\('topics:', d.get\\('topics'\\)\\); print\\('homepage:', d.get\\('homepage'\\)\\)\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(b['name']\\) for b in d]\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(c['commit']['author']['date'][:10], '-', c['commit']['message'].split\\(chr\\(10\\)\\)[0][:100]\\) for c in d]\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(r['name'], r['type']\\) for r in d] if isinstance\\(d,list\\) else print\\(d\\)\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(r['name']\\) for r in d] if isinstance\\(d,list\\) else print\\(d\\)\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(c['commit']['author']['date'][:10], '-', c['commit']['message'].split\\(chr\\(10\\)\\)[0][:120]\\) for c in d]\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); seen=set\\(\\); [seen.add\\(e['repo']['name']\\) for e in d if isinstance\\(e,dict\\)]; [print\\(r\\) for r in sorted\\(seen\\)]\")",
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(r['full_name']\\) for r in d.get\\('items',[]\\)]\")",
+      "Bash(gh auth *)",
+      "Bash(gh api *)",
+      "Bash(mkdir -p /tmp/cv-research)",
+      "Read(//tmp/**)"
+    ]
+  }
+}

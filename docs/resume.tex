@@ -1,0 +1,111 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.7in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+
+% Section headings: bold with horizontal rule beneath
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule\vspace{2pt}]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+% Tight bullet lists
+\setlist[itemize]{leftmargin=1.2em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black,pdfborder={0 0 0}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% Reusable command for project subheadings (used in both Experience and Projects)
+\newcommand{\projhead}[2]{\textbf{#1} \;---\; \textit{#2}}
+
+\begin{document}
+
+% Header
+\begin{center}
+{\LARGE \textbf{Javeria Pervaiz}}\\[4pt]
+javeria.pq@gmail.com \;---\; +92 321 4614068 \;---\;
+\href{https://linkedin.com/in/javeria-pervaiz-95b7a62b6}{linkedin.com/in/javeria-pervaiz-95b7a62b6} \;---\;
+\href{https://github.com/javeriapervaiz-debug}{github.com/javeriapervaiz-debug}
+\end{center}
+
+\section*{Profile}
+Generative AI Engineer building production agentic systems and multi-LLM pipelines. Shipped a streaming tool-use agent on the Anthropic Messages API, a 5-model consensus contract analyzer with a deterministic risk-scoring engine that replaces LLM judgment, and 5-method blockchain authentication across Sui, EVM, and Dogecoin. Comfortable across the full stack --- FastAPI, Next.js, SSE streaming, and Web3.
+
+\section*{Technical Skills}
+\textbf{Languages:} Python, TypeScript, JavaScript, C++, SQL, Solidity\\
+\textbf{AI / LLM Engineering:} Anthropic Messages API (streaming + tool-use), agentic loops, multi-model consensus, OpenRouter, LangChain, LangGraph, RAG, Qdrant, LoRA / PEFT, LLM-as-Judge evaluation\\
+\textbf{LLMs:} Claude Sonnet 4, GPT-4o, Gemini 2.0 Flash, GLM-4.6, DeepSeek, Kimi K2, LLaMA-3, Mistral-7B\\
+\textbf{ML / Generative:} PyTorch, TensorFlow, HuggingFace, Stable Diffusion, GANs, VAEs, ResNet, AST Transformers\\
+\textbf{Backend:} FastAPI, Express, tRPC, PostgreSQL, Redis, Celery, Prisma, SQLAlchemy + Alembic, Supabase, Stripe\\
+\textbf{Frontend:} Next.js, React, SvelteKit, Tailwind, Zustand, React Query, Server-Sent Events, WebSockets\\
+\textbf{Web3:} Sui (zkLogin / Seal / Walrus / Move), Ethereum (SIWE / EIP-191), Dogecoin (BIP-137 + secp256k1 derivation), Web3Auth, MetaMask, MyDoge, Solidity, Hardhat\\
+\textbf{DevOps:} Docker, Railway, Vercel, GitHub Actions, Vitest, Git
+
+\section*{Experience}
+
+\textbf{Associate Generative AI Engineer} \;---\; Big Immersive \hfill Aug 2025 -- Present\\
+\textit{Promoted from AI Intern (Aug -- Nov 2025) to full-time engineer in Dec 2025; lead agentic AI and backend work across 3 production products.}
+
+\smallskip
+\projhead{Inflectiv / Dogentic}{multi-tenant AI-agent SaaS with Web3 authentication}
+\begin{itemize}
+  \item Built a 5-method blockchain auth system (Sui zkLogin, EVM SIWE, Dogecoin / MyDoge, Web3Auth-Google with client-side Dogecoin address derivation via secp256k1, MetaMask Dogechain) with Alembic migrations enforcing platform-scoped composite unique constraints across all user identity columns.
+  \item Shipped end-to-end Stripe billing and credit system: checkout, customer portal, webhooks, per-platform feature flags, referral rewards, daily login-streak auto-claim, and 8 React Query hooks.
+  \item Built \texttt{MetadataDetectionService} combining 11-language regex detection, 12-category domain classification, and optional LLM enhancement; integrated Playwright headless scraping with SSL-bypass fallback.
+\end{itemize}
+
+\smallskip
+\projhead{withcontrol}{AI sales coach with live agentic strategy}
+\begin{itemize}
+  \item Architected the production \texttt{AgenticLoop} in TypeScript on \texttt{@anthropic-ai/sdk}: tool registry, immutable conversation state, done-guard tool that rejects premature termination, exponential backoff with typed retry classification, and SSE event streaming.
+  \item Migrated the entire AI pipeline from OpenAI SDK to Anthropic Messages API via OpenRouter, rewriting the streaming parser for \texttt{content\_block\_delta} events and restructuring conversation state for top-level \texttt{system} and \texttt{tool\_result} blocks.
+  \item Engineered a research-cache layer (SHA-256 input hash on Prisma) that skips Tavily + Perplexity + Grok web research on repeat meetings and drops the agent loop from 10 to 3 LLM iterations.
+\end{itemize}
+
+\smallskip
+\projhead{graysen}{multi-LLM legal contract analyzer for UAE law}
+\begin{itemize}
+  \item Designed and shipped the Deterministic Risk Scoring Engine --- a pure scoring module that replaced LLM judgment, with consensus-gated severity merging across 5 LLMs (Qwen, DeepSeek, Kimi K2, GPT-OSS-120B, Claude Sonnet 4) using Dice-coefficient text similarity for cross-category dedupe.
+  \item Fixed a multi-model timeout bug by replacing \texttt{Promise.race} with \texttt{AbortController} threaded through OpenRouter, killing cancelled requests instead of letting them run on, JSON-fail, and trigger ghost retries.
+  \item Built a contextual document-suggestion classifier (Perplexity Sonar tier-2 fallback behind a regex fast-path so chat TTFT is preserved) with whitelist-validated outputs gated at $\geq 0.8$ confidence.
+\end{itemize}
+
+\section*{Projects}
+
+\projhead{BrandAudit}{automated brand compliance tool}
+\begin{itemize}
+  \item Built SvelteKit + Gemini AI tool that extracts brand guidelines from uploaded PDFs and audits live websites for adherence (typography, colour palette, logo usage).
+\end{itemize}
+
+\projhead{SceneFake}{audio deepfake detection (research paper in preparation)}
+\begin{itemize}
+  \item Built deep-learning pipeline using ResNet + AST Transformers for audio deepfake detection; enhanced dataset with GAN-generated speech-forged audio.
+  \item Developed full-stack MERN platform for audio upload and detection visualization.
+\end{itemize}
+
+\projhead{LLM-Based Academic Summarization System}{LoRA fine-tuning + LLM-as-Judge evaluation}
+\begin{itemize}
+  \item Fine-tuned LLaMA-3 and Mistral-7B with LoRA (PEFT) on arXiv with real-time ROUGE / BLEU / BERTScore evaluation in Streamlit.
+  \item Built LLM-as-a-Judge evaluation using Together.ai APIs (LLaMA-4, DeepSeek V3) for fluency, factuality, and coverage scoring.
+  \item Extended to a multi-agent academic assistant using LangChain / LangGraph for automated literature reviews.
+\end{itemize}
+
+\section*{Education}
+
+\textbf{FAST National University of Computer and Emerging Sciences, Lahore} --- BS Data Science \hfill Aug 2021 -- Jun 2025\\
+\textbf{Beaconhouse Liberty Campus, Lahore} --- A-Levels \hfill 2019 -- 2021
+
+\section*{Achievements \& Certifications}
+\begin{itemize}
+  \item Runner-up, Nascon'25 GenAI Masterpiece Challenge
+  \item Mindstorm Labs Summer Game Jam --- 2024
+\end{itemize}
+
+\end{document}

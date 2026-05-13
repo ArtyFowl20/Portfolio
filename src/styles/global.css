@@ -1,0 +1,256 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  /* palette — cozy night pixel-pastel
+     "cream" vars are page/surface tones; "ink" vars are text/borders.
+     The names are kept for continuity; in dark mode they refer to
+     dark surfaces and light text respectively. */
+  --cream: #182746;       /* page bg — deep navy */
+  --cream-light: #273458; /* card surface — medium navy */
+  --cream-deep: #101a35;  /* chrome strips — deepest */
+  --ink: #f2e8d2;         /* primary text & borders — warm cream */
+  --ink-soft: #aab2d2;    /* muted text — slate lavender */
+  --ink-dark: #182746;    /* "must stay dark" — for text on bright pastel pops */
+  --pink: #e8627d;
+  --pink-soft: #f4b3c0;
+  --blue: #6fb6e0;
+  --blue-soft: #b6dbe9;
+  --purple: #c5b8e8;
+  --yellow: #f5c563;
+  --green: #8bd1a4;
+
+  --max-width: 1180px;
+  --border-w: 4px;
+
+  --font-pixel: "Press Start 2P", "Courier New", monospace;
+  --font-display: "Pixelify Sans", "Courier New", monospace;
+  --font-body: "VT323", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(242, 232, 210, 0.05) 1px, transparent 0);
+  background-size: 8px 8px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1.45;
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+/* keep pixel art crisp */
+img,
+svg {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+a {
+  color: var(--ink-dark);
+  text-decoration: none;
+  background: var(--blue-soft);
+  padding: 0 0.2em;
+  border-bottom: 2px solid var(--ink);
+  transition: transform 0.08s steps(2), background 0.08s steps(2);
+  display: inline-block;
+}
+
+a:hover {
+  background: var(--yellow);
+  color: var(--ink-dark);
+  transform: translate(-1px, -1px);
+}
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+section {
+  margin-top: 3.5rem;
+}
+
+section:first-of-type {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: normal;
+  margin: 0;
+  color: var(--ink);
+}
+
+h1 {
+  font-family: var(--font-pixel);
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+h2 {
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  background: var(--ink);
+  color: var(--cream-light);
+  display: inline-block;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 4px 4px 0 var(--pink);
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+p {
+  margin: 0 0 0.6rem;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+ul li {
+  margin-bottom: 0.15rem;
+}
+
+/* pixel border utility — chunky offset shadow border */
+.pixel-box {
+  background: var(--cream-light);
+  border: var(--border-w) solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: 1.25rem;
+}
+
+.pixel-box.tight {
+  padding: 0.9rem 1rem;
+}
+
+/* small label tag — like "NAME" boxes in the reference */
+.field-label {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 0.7rem;
+  background: var(--pink);
+  color: var(--cream-light);
+  padding: 0.4rem 0.6rem;
+  border: 3px solid var(--ink);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+}
+
+.field-label.blue {
+  background: var(--blue);
+}
+
+.field-label.purple {
+  background: var(--purple);
+}
+
+.field-label.yellow {
+  background: var(--yellow);
+  color: var(--ink-dark);
+}
+
+.field-label.green {
+  background: var(--green);
+  color: var(--cream-light);
+}
+
+/* pixel tag (for stack chips) */
+.tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--cream-deep);
+  border: 3px solid var(--ink);
+  color: var(--ink);
+  padding: 0.05rem 0.5rem;
+  margin: 0.2rem 0.3rem 0.2rem 0;
+}
+
+/* pixel button (used for Visit / Repo links inside cards) */
+.pixel-btn {
+  font-family: var(--font-pixel);
+  font-size: 0.65rem;
+  background: var(--cream-light);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  padding: 0.55rem 0.8rem;
+  color: var(--ink);
+  letter-spacing: 0.05em;
+  display: inline-block;
+  margin-right: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.pixel-btn:hover {
+  background: var(--yellow);
+  color: var(--ink-dark);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+  border-bottom: 3px solid var(--ink);
+}
+
+.pixel-btn.pink {
+  background: var(--pink);
+  color: var(--ink-dark);
+}
+
+.pixel-btn.pink:hover {
+  background: var(--yellow);
+  color: var(--ink-dark);
+}
+
+/* status badge */
+.badge {
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  background: var(--green);
+  color: var(--cream-light);
+  border: 2px solid var(--ink);
+  padding: 0.2rem 0.4rem;
+  letter-spacing: 0.05em;
+  align-self: flex-start;
+}
+
+.badge.wip {
+  background: var(--yellow);
+  color: var(--ink-dark);
+}
+
+/* color swatch row (decorative, like the reference's bottom palette strip) */
+.swatches {
+  display: flex;
+  gap: 0;
+  margin-top: 1rem;
+}
+
+.swatches span {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 3px solid var(--ink);
+  border-right-width: 0;
+}
+
+.swatches span:last-child {
+  border-right-width: 3px;
+}

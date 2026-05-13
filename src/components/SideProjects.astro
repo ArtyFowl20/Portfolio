@@ -1,0 +1,27 @@
+---
+import { sideProjects } from "../data/profile";
+import ProjectCard from "./ProjectCard.astro";
+import PixelController from "./PixelController.astro";
+---
+
+<section id="side">
+  <h2>
+    <PixelController size={20} /> SIDE QUEST · GAME DEV
+  </h2>
+  <p class="intro">A few things I build for fun outside of AI work.</p>
+  {sideProjects.map((project) => <ProjectCard project={project} compact />)}
+</section>
+
+<style>
+  h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .intro {
+    margin-top: -0.4rem;
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import { personalProjects } from "../data/profile";
+import ProjectCard from "./ProjectCard.astro";
+---
+
+<section id="personal">
+  <h2>PERSONAL · AI</h2>
+  {
+    personalProjects.length === 0 ? (
+      <div class="empty pixel-box tight">
+        <p>◆ MORE COMING SOON — currently building. ◆</p>
+      </div>
+    ) : (
+      personalProjects.map((project) => <ProjectCard project={project} />)
+    )
+  }
+</section>
+
+<style>
+  .empty {
+    text-align: center;
+    background: var(--cream-deep);
+  }
+  .empty p {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+</style>

@@ -1,0 +1,312 @@
+---
+import type { Project } from "../data/profile";
+import PixelCamera from "./PixelCamera.astro";
+
+interface Props {
+  project: Project;
+  compact?: boolean;
+}
+
+const { project, compact = false } = Astro.props;
+const statusLabel: Record<string, string> = {
+  live: "★ LIVE",
+  "in-progress": "WIP",
+  archived: "ARCHIVED",
+};
+
+// Show the screenshot panel if the project explicitly opts in by defining
+// the imageUrl key (even if its value is null = placeholder state).
+const hasScreenshotPanel = "imageUrl" in project;
+const hasStats = !compact && !!project.stats && project.stats.length > 0;
+---
+
+<article class={`card pixel-box ${compact ? "compact" : ""}`}>
+  <header class="card-header">
+    <div class="title-row">
+      <h3>{project.title}</h3>
+      {
+        project.status && (
+          <span class={`badge ${project.status === "in-progress" ? "wip" : ""}`}>
+            {statusLabel[project.status]}
+          </span>
+        )
+      }
+    </div>
+    {project.role && <p class="role">{project.role}</p>}
+  </header>
+
+  {
+    !compact && hasScreenshotPanel && (
+      <div class="screenshot-hero">
+        <div class="browser-chrome" aria-hidden="true">
+          <span class="dot dot-red" />
+          <span class="dot dot-yellow" />
+          <span class="dot dot-green" />
+          <span class="url-bar">
+            {project.liveUrl ?? project.repoUrl ?? "screenshot.png"}
+          </span>
+        </div>
+        <div class="browser-body">
+          {project.imageUrl ? (
+            <img src={project.imageUrl} alt={project.imageAlt ?? `${project.title} screenshot`} />
+          ) : (
+            <div class="img-placeholder">
+              <PixelCamera size={56} />
+              <span class="placeholder-label">ADD SCREENSHOT</span>
+              <span class="placeholder-hint">
+                /screenshots/{project.title.toLowerCase()}.png
+              </span>
+            </div>
+          )}
+        </div>
+      </div>
+    )
+  }
+
+  {project.blurb && <p class="tagline">{project.blurb}</p>}
+
+  {
+    hasStats && (
+      <div class="stat-strip">
+        {project.stats!.map((s) => (
+          <div class="stat-box">
+            <span class="stat-label">{s.label}</span>
+            <span class="stat-value">{s.value}</span>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    project.stack.length > 0 && (
+      <div class="stack">
+        {project.stack.map((s) => (
+          <span class="tag">{s}</span>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    (project.liveUrl || project.repoUrl || project.extraLinks) && (
+      <div class="actions">
+        {project.liveUrl && (
+          <a class="pixel-btn pink" href={project.liveUrl} target="_blank" rel="noopener">
+            VISIT SITE →
+          </a>
+        )}
+        {project.extraLinks?.map((link) => (
+          <a class="pixel-btn" href={link.url} target="_blank" rel="noopener">
+            {link.label.toUpperCase()} →
+          </a>
+        ))}
+        {project.repoUrl && (
+          <a class="pixel-btn" href={project.repoUrl} target="_blank" rel="noopener">
+            GITHUB →
+          </a>
+        )}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .card {
+    margin-bottom: 1.75rem;
+  }
+
+  .card.compact {
+    padding: 1rem 1.1rem;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  /* ---------- HEADER ---------- */
+  .card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .role {
+    font-family: var(--font-pixel);
+    font-size: 0.6rem;
+    color: var(--ink-soft);
+    margin: 0;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- TAGLINE ---------- */
+  .tagline {
+    margin: 0.6rem 0 0;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  /* ---------- STAT STRIP (game-card "powers") ---------- */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+    margin: 1.1rem 0 0.4rem;
+  }
+
+  .stat-box {
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    padding: 0.55rem 0.7rem 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .stat-box:nth-child(1) {
+    background: var(--pink-soft);
+  }
+  .stat-box:nth-child(2) {
+    background: var(--blue-soft);
+  }
+  .stat-box:nth-child(3) {
+    background: var(--yellow);
+  }
+
+  .stat-label {
+    font-family: var(--font-pixel);
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-dark);
+    opacity: 0.75;
+  }
+
+  .stat-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--ink-dark);
+    line-height: 1.1;
+    word-break: break-word;
+  }
+
+  /* ---------- STACK & ACTIONS ---------- */
+  .stack {
+    margin-top: 0.9rem;
+  }
+
+  .actions {
+    margin-top: 0.7rem;
+  }
+
+  /* ---------- SCREENSHOT HERO (full-card-width browser mock) ---------- */
+  .screenshot-hero {
+    margin: 0.6rem 0 0.2rem;
+    border: 4px solid var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--cream-light);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .browser-chrome {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--cream-deep);
+    padding: 0.5rem 0.7rem;
+    border-bottom: 3px solid var(--ink);
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--ink);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .dot-red {
+    background: var(--pink);
+  }
+  .dot-yellow {
+    background: var(--yellow);
+  }
+  .dot-green {
+    background: var(--green);
+  }
+
+  .url-bar {
+    flex: 1;
+    background: var(--cream-light);
+    border: 2px solid var(--ink);
+    padding: 0.1rem 0.5rem;
+    margin-left: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .browser-body {
+    aspect-ratio: 16 / 9;
+    background: var(--blue-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .browser-body img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    /* Override the global pixelated rendering — site screenshots
+       should scale smoothly, not look like crunched sprites. */
+    image-rendering: auto;
+    -ms-interpolation-mode: bicubic;
+  }
+
+  .img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .placeholder-label {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    color: var(--ink-dark);
+    letter-spacing: 0.08em;
+  }
+
+  .placeholder-hint {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--ink-dark);
+    opacity: 0.7;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 640px) {
+    .stat-strip {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import { featuredWork } from "../data/profile";
+import ProjectCard from "./ProjectCard.astro";
+import PixelStar from "./PixelStar.astro";
+---
+
+<section id="work">
+  <h2>
+    <PixelStar size={14} color="#f5c563" /> FEATURED WORK <PixelStar size={14} color="#f5c563" />
+  </h2>
+  {featuredWork.map((project) => <ProjectCard project={project} />)}
+</section>
+
+<style>
+  h2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+</style>
